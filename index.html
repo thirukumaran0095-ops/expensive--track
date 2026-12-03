@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpendSmart - Student Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="logo"><span class="logo-icon">&#8377;</span> SpendSmart</div>
+        <button id="themeBtn" class="theme-btn">Dark Mode</button>
+    </header>
+    <main class="container">
+        <section class="welcome">
+            <div>
+                <span class="eyebrow">STUDENT FINANCE WORKSPACE</span>
+                <h1>My Finance Dashboard</h1>
+                <p>Manage your money and build better financial habits.</p>
+            </div>
+            <div class="date-box">
+                <span>Today's Date</span>
+                <h3 id="currentDate"></h3>
+            </div>
+        </section>
+        <section class="stats">
+            <div class="stat-card balance-card">
+                <div class="stat-icon">&#8377;</div>
+                <p>Available Balance</p>
+                <h2 id="totalBalance">0</h2>
+                <small>Your current available money</small>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon income-icon">&#8601;</div>
+                <p>Total Income</p>
+                <h2 id="totalIncome" class="income-text">0</h2>
+                <small>All recorded income</small>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon expense-icon">&#8599;</div>
+                <p>Total Expenses</p>
+                <h2 id="totalExpense" class="expense-text">0</h2>
+                <small>All recorded expenses</small>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon saving-icon">%</div>
+                <p>Savings Rate</p>
+                <h2 id="savingsRate">0%</h2>
+                <small>Percentage of income remaining</small>
+            </div>
+        </section>
+        <section class="analytics">
+            <div class="card budget-card">
+                <div class="section-header">
+                    <div>
+                        <h2>Monthly Budget</h2>
+                        <p id="budgetMonth" class="subtitle"></p>
+                    </div>
+                    <span class="section-icon">&#9678;</span>
+                </div>
+                <form id="budgetForm" class="budget-form">
+                    <input type="number" id="budgetInput" placeholder="Enter monthly budget" min="1" step="0.01"
+                        required>
+                    <button type="submit" class="primary-btn">Set Budget</button>
+                </form>
+                <div class="budget-details">
+                    <div>
+                        <p>Spent This Month</p>
+                        <h3 id="monthlySpent">0</h3>
+                    </div>
+                    <div>
+                        <p>Budget Limit</p>
+                        <h3 id="budgetLimit">0</h3>
+                    </div>
+                </div>
+                <div class="progress-bar">
+                    <div id="budgetProgress"></div>
+                </div>
+                <div class="budget-status">
+                    <span id="budgetPercent">0%</span>
+                    <span id="budgetRemaining">0 remaining</span>
+                </div>
+                <div id="budgetMessage" class="budget-message">
+                    Set your monthly budget to get started.
+                </div>
+            </div>
+            <div class="card chart-card">
+                <div class="section-header">
+                    <div>
+                        <h2>Expense Breakdown</h2>
+                        <p class="subtitle">All-time category-wise spending</p>
+                    </div>
+                    <span class="section-icon">&#9673;</span>
+                </div>
+                <div class="chart-content">
+                    <div id="expenseChart" class="donut-chart">
+                        <div class="chart-center">
+                            <small>Total Spent</small>
+                            <h3 id="chartTotal">0</h3>
+                        </div>
+                    </div>
+                    <div id="chartLegend" class="chart-legend"></div>
+                </div>
+            </div>
+        </section>
+        <section class="workspace">
+            <div class="card form-card">
+                <h2 id="formTitle">Add Transaction</h2>
+                <p class="subtitle">Record your income and daily expenses.</p>
+                <form id="transactionForm">
+                    <div class="form-group">
+                        <label for="transactionType">Transaction Type</label>
+                        <select id="transactionType">
+                            <option>Expense</option>
+                            <option>Income</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <input type="text" id="description" maxlength="100" placeholder="e.g. College canteen" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="amount">Amount (&#8377;)</label>
+                        <input type="number" id="amount" placeholder="Enter amount" min="0.01" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category"></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="transactionDate">Date</label>
+                        <input type="date" id="transactionDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="paymentMethod">Payment Method</label>
+                        <select id="paymentMethod">
+                            <option>Cash</option>
+                            <option>UPI</option>
+                            <option>Card</option>
+                            <option>Bank Transfer</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="notes">Notes (Optional)</label>
+                        <textarea id="notes" rows="3" placeholder="Additional details..."></textarea>
+                    </div>
+                    <button type="submit" id="submitBtn" class="primary-btn full-width">+ Add Transaction</button>
+                    <button type="button" id="cancelBtn" class="secondary-btn full-width hidden">Cancel Editing</button>
+                </form>
+            </div>
+            <div class="card history-card">
+                <div class="section-header">
+                    <div>
+                        <h2>Transaction History</h2>
+                        <p class="subtitle">Track and manage your transactions.</p>
+                    </div>
+                    <button id="exportBtn" class="export-btn">Download CSV</button>
+                </div>
+                <input type="search" id="searchInput" class="search-input" placeholder="Search transactions...">
+                <div class="filters">
+                    <select id="typeFilter">
+                        <option value="All">All Types</option>
+                        <option>Income</option>
+                        <option>Expense</option>
+                    </select>
+                    <select id="categoryFilter">
+                        <option value="All">All Categories</option>
+                    </select>
+                    <select id="sortFilter">
+                        <option value="Newest">Newest First</option>
+                        <option value="Oldest">Oldest First</option>
+                        <option value="Highest">Highest Amount</option>
+                        <option value="Lowest">Lowest Amount</option>
+                    </select>
+                </div>
+                <p id="transactionCount" class="result-count">0 Transactions</p>
+                <div id="transactionList"></div>
+                <div id="emptyState" class="empty-state">
+                    <div class="empty-icon">&#8377;</div>
+                    <h3>No transactions found</h3>
+                    <p>Add a transaction to start managing your finances.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <div id="toast" class="toast" role="status"></div>
+    <footer>SpendSmart &copy; 2026 | Designed for Students</footer>
+    <script src="script.js"></script>
+</body>
+
+</html>
